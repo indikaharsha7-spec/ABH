@@ -1,0 +1,2095 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A B H Motors | Authorized Yamaha Dealer - Sri Lanka</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* ============================================
+           CSS VARIABLES & RESET
+           ============================================ */
+        :root {
+            --yamaha-blue: #0033A0;
+            --yamaha-blue-light: #0044cc;
+            --yamaha-blue-dark: #002266;
+            --lkr-gold: #D4AF37;
+            --lkr-gold-light: #F4D03F;
+            --black: #0a0a0a;
+            --dark-gray: #1a1a1a;
+            --white: #ffffff;
+            --light-gray: #f5f5f5;
+            --accent-red: #e63946;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--white);
+            color: var(--dark-gray);
+            overflow-x: hidden;
+        }
+
+        /* ============================================
+           CURRENCY SELECTOR
+           ============================================ */
+        .currency-selector {
+            position: fixed;
+            top: 80px;
+            right: 20px;
+            z-index: 999;
+            background: var(--white);
+            border-radius: 50px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            padding: 0.5rem;
+            display: flex;
+            gap: 0.5rem;
+            border: 2px solid var(--yamaha-blue);
+        }
+
+        .currency-btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            background: transparent;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .currency-btn.active {
+            background: var(--yamaha-blue);
+            color: var(--white);
+        }
+
+        .currency-btn:hover:not(.active) {
+            background: var(--light-gray);
+        }
+
+        .currency-flag {
+            font-size: 1.2rem;
+        }
+
+        /* ============================================
+           NAVIGATION
+           ============================================ */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        .navbar.scrolled {
+            background: rgba(255, 255, 255, 0.98);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--yamaha-blue);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-weight: 800;
+            font-size: 1.2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .logo-icon::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.3), transparent);
+            transform: rotate(45deg);
+            transition: var(--transition);
+        }
+
+        .logo:hover .logo-icon::before {
+            animation: shine 0.6s ease-in-out;
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) rotate(45deg); }
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--black);
+            letter-spacing: -0.5px;
+        }
+
+        .logo-text span {
+            color: var(--yamaha-blue);
+        }
+
+        .location-badge {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            background: var(--lkr-gold);
+            color: var(--black);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-left: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark-gray);
+            font-weight: 500;
+            font-size: 0.95rem;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--yamaha-blue);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--yamaha-blue);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--dark-gray);
+        }
+
+        /* ============================================
+           HERO SECTION WITH SLIDER
+           ============================================ */
+        .hero {
+            margin-top: 70px;
+            position: relative;
+            height: 100vh;
+            min-height: 700px;
+            overflow: hidden;
+            background: var(--black);
+        }
+
+        .hero-slider {
+            position: relative;
+            height: 100%;
+            width: 100%;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .slide.active {
+            opacity: 1;
+        }
+
+        .slide::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(0, 51, 160, 0.8) 0%, rgba(0, 0, 0, 0.7) 100%);
+        }
+
+        .slide-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            color: var(--white);
+            z-index: 2;
+            width: 90%;
+            max-width: 900px;
+            padding: 2rem;
+        }
+
+        .slide-content h1 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1s ease forwards;
+            animation-delay: 0.3s;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .slide-content p {
+            font-size: clamp(1rem, 2vw, 1.3rem);
+            margin-bottom: 2.5rem;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1s ease forwards;
+            animation-delay: 0.5s;
+            font-weight: 300;
+        }
+
+        .location-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--lkr-gold);
+            color: var(--black);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            opacity: 0;
+            animation: fadeInUp 1s ease forwards;
+            animation-delay: 0.2s;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            opacity: 0;
+            animation: fadeInUp 1s ease forwards;
+            animation-delay: 0.7s;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: var(--yamaha-blue);
+            color: var(--white);
+            box-shadow: 0 4px 15px rgba(0, 51, 160, 0.4);
+        }
+
+        .btn-primary:hover {
+            background: var(--yamaha-blue-light);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 51, 160, 0.5);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--white);
+            border: 2px solid var(--white);
+        }
+
+        .btn-secondary:hover {
+            background: var(--white);
+            color: var(--yamaha-blue);
+            transform: translateY(-3px);
+        }
+
+        .btn-gold {
+            background: var(--lkr-gold);
+            color: var(--black);
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
+        }
+
+        .btn-gold:hover {
+            background: var(--lkr-gold-light);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.5);
+        }
+
+        /* Slider Controls */
+        .slider-controls {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 1rem;
+            z-index: 10;
+        }
+
+        .slider-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: var(--transition);
+            border: 2px solid transparent;
+        }
+
+        .slider-dot.active {
+            background: var(--white);
+            transform: scale(1.3);
+            border-color: var(--yamaha-blue);
+        }
+
+        .slider-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.2);
+            color: var(--white);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            z-index: 10;
+            border: none;
+            font-size: 1.2rem;
+        }
+
+        .slider-arrow:hover {
+            background: var(--yamaha-blue);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .slider-arrow.prev { left: 30px; }
+        .slider-arrow.next { right: 30px; }
+
+        /* ============================================
+           SECTION STYLES
+           ============================================ */
+        section {
+            padding: 6rem 2rem;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 700;
+            color: var(--black);
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--yamaha-blue);
+            border-radius: 2px;
+        }
+
+        .section-header p {
+            color: #666;
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 1.5rem auto 0;
+        }
+
+        /* ============================================
+           ABOUT SECTION
+           ============================================ */
+        .about {
+            background: var(--light-gray);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--yamaha-blue);
+        }
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+            color: #555;
+        }
+
+        .about-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .feature-box {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+            border-left: 4px solid var(--yamaha-blue);
+        }
+
+        .feature-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .feature-box i {
+            font-size: 2rem;
+            color: var(--yamaha-blue);
+            margin-bottom: 0.5rem;
+        }
+
+        .feature-box h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .about-image {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: var(--transition);
+        }
+
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+
+        .experience-badge {
+            position: absolute;
+            bottom: -20px;
+            right: -20px;
+            background: var(--yamaha-blue);
+            color: var(--white);
+            padding: 2rem;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 51, 160, 0.3);
+        }
+
+        .experience-badge .years {
+            font-size: 3rem;
+            font-weight: 800;
+            display: block;
+            line-height: 1;
+        }
+
+        .lkr-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            background: var(--lkr-gold);
+            color: var(--black);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-top: 0.5rem;
+        }
+
+        /* ============================================
+           BIKES SECTION
+           ============================================ */
+        .price-display {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .original-price {
+            text-decoration: line-through;
+            color: #999;
+            font-size: 1rem;
+            font-weight: 400;
+        }
+
+        .filter-container {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 0.8rem 1.5rem;
+            border: 2px solid var(--yamaha-blue);
+            background: transparent;
+            color: var(--yamaha-blue);
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--yamaha-blue);
+            color: var(--white);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 51, 160, 0.3);
+        }
+
+        .bikes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .bike-card {
+            background: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: var(--transition);
+            position: relative;
+            border: 1px solid #eee;
+        }
+
+        .bike-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .bike-image {
+            position: relative;
+            height: 250px;
+            overflow: hidden;
+            background: var(--light-gray);
+        }
+
+        .bike-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            transition: var(--transition);
+            padding: 1rem;
+        }
+
+        .bike-card:hover .bike-image img {
+            transform: scale(1.1);
+        }
+
+        .bike-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--accent-red);
+            color: var(--white);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .bike-badge.lkr {
+            background: var(--lkr-gold);
+            color: var(--black);
+        }
+
+        .bike-info {
+            padding: 1.5rem;
+        }
+
+        .bike-info h3 {
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+            color: var(--black);
+        }
+
+        .bike-specs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .bike-specs span {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .bike-specs i {
+            color: var(--yamaha-blue);
+        }
+
+        .bike-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--yamaha-blue);
+            margin-bottom: 1rem;
+        }
+
+        .bike-price.lkr-price {
+            color: #1a5f2a;
+        }
+
+        .bike-price span {
+            font-size: 0.9rem;
+            color: #999;
+            font-weight: 400;
+        }
+
+        .emi-info {
+            background: #f0f8ff;
+            padding: 0.5rem;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            color: var(--yamaha-blue);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .btn-view {
+            width: 100%;
+            padding: 0.8rem;
+            background: var(--yamaha-blue);
+            color: var(--white);
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-view:hover {
+            background: var(--yamaha-blue-dark);
+            transform: translateY(-2px);
+        }
+
+        /* ============================================
+           SERVICES SECTION
+           ============================================ */
+        .services {
+            background: linear-gradient(135deg, var(--black) 0%, var(--dark-gray) 100%);
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .services::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: var(--yamaha-blue);
+            opacity: 0.1;
+            border-radius: 50%;
+            filter: blur(100px);
+        }
+
+        .services .section-header h2 {
+            color: var(--white);
+        }
+
+        .services .section-header h2::after {
+            background: var(--white);
+        }
+
+        .services .section-header p {
+            color: #aaa;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .service-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 2.5rem 2rem;
+            border-radius: 20px;
+            text-align: center;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--yamaha-blue);
+            opacity: 0;
+            transition: var(--transition);
+            z-index: -1;
+        }
+
+        .service-card:hover::before {
+            opacity: 1;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--yamaha-blue);
+        }
+
+        .service-icon {
+            width: 80px;
+            height: 80px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2rem;
+            color: var(--yamaha-blue);
+            transition: var(--transition);
+        }
+
+        .service-card:hover .service-icon {
+            background: var(--white);
+            color: var(--yamaha-blue);
+            transform: rotateY(360deg);
+        }
+
+        .service-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            transition: var(--transition);
+        }
+
+        .service-card p {
+            color: #aaa;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            transition: var(--transition);
+        }
+
+        .service-card:hover p {
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        /* ============================================
+           CONTACT SECTION
+           ============================================ */
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+
+        .contact-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: var(--black);
+        }
+
+        .contact-details {
+            margin-bottom: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            background: var(--light-gray);
+            border-radius: 10px;
+            transition: var(--transition);
+        }
+
+        .contact-item:hover {
+            background: var(--yamaha-blue);
+            color: var(--white);
+            transform: translateX(10px);
+        }
+
+        .contact-item:hover i {
+            color: var(--white);
+        }
+
+        .contact-item i {
+            font-size: 1.5rem;
+            color: var(--yamaha-blue);
+            margin-top: 0.2rem;
+        }
+
+        .contact-item div h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .contact-item div p {
+            font-size: 0.95rem;
+            color: #666;
+        }
+
+        .contact-item:hover div p {
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .map-container {
+            width: 100%;
+            height: 300px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* Contact Form */
+        .contact-form {
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--dark-gray);
+            font-size: 0.9rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem 1rem 1rem 3rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            transition: var(--transition);
+            background: var(--light-gray);
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+            padding-left: 1rem;
+        }
+
+        .form-group i {
+            position: absolute;
+            left: 1rem;
+            top: 2.7rem;
+            color: #999;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--yamaha-blue);
+            background: var(--white);
+        }
+
+        .form-group input:focus + i,
+        .form-group input:focus ~ i {
+            color: var(--yamaha-blue);
+        }
+
+        .error-message {
+            color: var(--accent-red);
+            font-size: 0.85rem;
+            margin-top: 0.3rem;
+            display: none;
+        }
+
+        .form-group.error input,
+        .form-group.error textarea {
+            border-color: var(--accent-red);
+        }
+
+        .form-group.error .error-message {
+            display: block;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 1rem;
+            background: var(--yamaha-blue);
+            color: var(--white);
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-submit:hover {
+            background: var(--yamaha-blue-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(0, 51, 160, 0.4);
+        }
+
+        .success-message {
+            display: none;
+            background: #4caf50;
+            color: white;
+            padding: 1rem;
+            border-radius: 10px;
+            text-align: center;
+            margin-top: 1rem;
+            animation: slideDown 0.5s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ============================================
+           FINANCING CALCULATOR
+           ============================================ */
+        .calculator-section {
+            background: linear-gradient(135deg, #1a5f2a 0%, #0d3320 100%);
+            color: var(--white);
+            padding: 4rem 2rem;
+        }
+
+        .calculator-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .calculator-title {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .calculator-title h3 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .calculator-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .calc-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .calc-group input,
+        .calc-group select {
+            width: 100%;
+            padding: 0.8rem;
+            border: none;
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .calc-result {
+            background: var(--lkr-gold);
+            color: var(--black);
+            padding: 1.5rem;
+            border-radius: 15px;
+            text-align: center;
+            margin-top: 1.5rem;
+        }
+
+        .calc-result h4 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .calc-result .amount {
+            font-size: 2.5rem;
+            font-weight: 800;
+        }
+
+        /* ============================================
+           FOOTER
+           ============================================ */
+        footer {
+            background: var(--black);
+            color: var(--white);
+            padding: 4rem 2rem 1rem;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            color: var(--white);
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .footer-section h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--yamaha-blue);
+        }
+
+        .footer-section p {
+            color: #aaa;
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: #aaa;
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--yamaha-blue);
+            padding-left: 5px;
+        }
+
+        .footer-links a::before {
+            content: '→';
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover::before {
+            opacity: 1;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background: var(--yamaha-blue);
+            transform: translateY(-3px);
+        }
+
+        .payment-methods {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .payment-icon {
+            background: var(--white);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            color: var(--black);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #333;
+            padding-top: 2rem;
+            text-align: center;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .footer-bottom a {
+            color: var(--yamaha-blue);
+            text-decoration: none;
+        }
+
+        .lkr-notice {
+            background: var(--lkr-gold);
+            color: var(--black);
+            padding: 0.5rem;
+            border-radius: 5px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-top: 1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        /* ============================================
+           RESPONSIVE DESIGN
+           ============================================ */
+        @media (max-width: 992px) {
+            .about-content,
+            .contact-wrapper {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .about-image {
+                order: -1;
+            }
+
+            .experience-badge {
+                right: 20px;
+                bottom: 20px;
+            }
+
+            .currency-selector {
+                top: auto;
+                bottom: 20px;
+                right: 20px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                right: -100%;
+                width: 100%;
+                height: calc(100vh - 70px);
+                background: var(--white);
+                flex-direction: column;
+                align-items: center;
+                justify-content: start;
+                padding-top: 3rem;
+                gap: 2rem;
+                transition: var(--transition);
+                box-shadow: -5px 0 20px rgba(0, 0, 0, 0.1);
+            }
+
+            .nav-links.active {
+                right: 0;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero {
+                min-height: 600px;
+            }
+
+            .slider-arrow {
+                width: 40px;
+                height: 40px;
+                font-size: 1rem;
+            }
+
+            .slider-arrow.prev { left: 15px; }
+            .slider-arrow.next { right: 15px; }
+
+            .about-features {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 4rem 1.5rem;
+            }
+
+            .contact-form {
+                padding: 1.5rem;
+            }
+
+            .currency-selector {
+                top: auto;
+                bottom: 20px;
+                left: 50%;
+                right: auto;
+                transform: translateX(-50%);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-buttons {
+                flex-direction: column;
+                width: 100%;
+                padding: 0 2rem;
+            }
+
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+
+            .filter-container {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .filter-btn {
+                width: 200px;
+            }
+
+            .location-badge {
+                display: none;
+            }
+        }
+
+        /* ============================================
+           ANIMATIONS & UTILITIES
+           ============================================ */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Loading Animation */
+        .loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--white);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease;
+        }
+
+        .loader.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .loader-content {
+            text-align: center;
+        }
+
+        .loader-logo {
+            width: 80px;
+            height: 80px;
+            background: var(--yamaha-blue);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-weight: 800;
+            font-size: 2rem;
+            margin: 0 auto 1rem;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        /* Scrollbar Styling */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--light-gray);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--yamaha-blue);
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--yamaha-blue-dark);
+        }
+
+        /* Exchange rate display */
+        .exchange-rate {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background: var(--white);
+            padding: 0.8rem 1rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            font-size: 0.85rem;
+            z-index: 998;
+            border-left: 4px solid var(--lkr-gold);
+        }
+
+        .exchange-rate strong {
+            color: var(--yamaha-blue);
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loader" id="loader">
+        <div class="loader-content">
+            <div class="loader-logo">ABH</div>
+            <p style="color: var(--yamaha-blue); font-weight: 600;">Loading...</p>
+            <p style="color: #666; font-size: 0.9rem; margin-top: 0.5rem;">🇱🇰 Sri Lanka's Premier Yamaha Dealer</p>
+        </div>
+    </div>
+
+    <!-- Currency Selector -->
+    <div class="currency-selector" id="currencySelector">
+        <button class="currency-btn active" data-currency="LKR" data-rate="1">
+            <span class="currency-flag">🇱🇰</span>
+            <span>LKR</span>
+        </button>
+        <button class="currency-btn" data-currency="USD" data-rate="0.0033">
+            <span class="currency-flag">🇺🇸</span>
+            <span>USD</span>
+        </button>
+        <button class="currency-btn" data-currency="INR" data-rate="0.28">
+            <span class="currency-flag">🇮🇳</span>
+            <span>INR</span>
+        </button>
+    </div>
+
+    <!-- Exchange Rate Display -->
+    <div class="exchange-rate" id="exchangeRate">
+        <i class="fas fa-exchange-alt" style="color: var(--lkr-gold); margin-right: 0.5rem;"></i>
+        <strong>1 USD = 303 LKR</strong> (approx)
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <div class="logo-icon">ABH</div>
+                <div class="logo-text">A B H <span>Motors</span></div>
+                <div class="location-badge">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>Sri Lanka</span>
+                </div>
+            </a>
+            
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#bikes">Our Bikes</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#calculator">EMI Calculator</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section with Slider -->
+    <section class="hero" id="home">
+        <div class="hero-slider">
+            <!-- Slide 1 -->
+            <div class="slide active" style="background-image: url('https://kimi-web-img.moonshot.cn/img/www.webbikeworld.com/0b70748797a5e0606592a87e4a4462a49042831d.jpg');">
+                <div class="slide-content">
+                    <div class="location-tag">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>🇱🇰 Colombo, Sri Lanka</span>
+                    </div>
+                    <h1>Ride the Future with A B H Motors</h1>
+                    <p>Experience the thrill of Yamaha's legendary performance. Sri Lanka's most trusted authorized Yamaha dealer.</p>
+                    <div class="hero-buttons">
+                        <a href="#bikes" class="btn btn-primary">View Bikes</a>
+                        <a href="#contact" class="btn btn-secondary">Book a Test Ride</a>
+                        <a href="#calculator" class="btn btn-gold">
+                            <i class="fas fa-calculator"></i> EMI Calculator
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 2 -->
+            <div class="slide" style="background-image: url('https://kimi-web-img.moonshot.cn/img/cdpcdn.dx1app.com/89b5df3ef3cb6b8f1551efa1ddc2c9027302331b.jpg');">
+                <div class="slide-content">
+                    <div class="location-tag">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>🇱🇰 Island-wide Delivery</span>
+                    </div>
+                    <h1>Unleash Your Passion</h1>
+                    <p>Discover the perfect blend of power, style, and precision engineering. Now available with easy LKR financing.</p>
+                    <div class="hero-buttons">
+                        <a href="#bikes" class="btn btn-primary">Explore Models</a>
+                        <a href="#services" class="btn btn-secondary">Our Services</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 3 -->
+            <div class="slide" style="background-image: url('https://kimi-web-img.moonshot.cn/img/www.webbikeworld.com/33421fb91c4b806f177f292312a26415c0f36f38.jpg');">
+                <div class="slide-content">
+                    <div class="location-tag">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>🇱🇰 Serving Since 2010</span>
+                    </div>
+                    <h1>Where Performance Meets Style</h1>
+                    <p>Join the A B H Motors family and experience excellence on two wheels. Best prices in Sri Lanka!</p>
+                    <div class="hero-buttons">
+                        <a href="#contact" class="btn btn-primary">Get in Touch</a>
+                        <a href="#about" class="btn btn-secondary">Learn More</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slider Controls -->
+        <button class="slider-arrow prev" id="prevSlide">
+            <i class="fas fa-chevron-left"></i>
+        </button>
+        <button class="slider-arrow next" id="nextSlide">
+            <i class="fas fa-chevron-right"></i>
+        </button>
+        
+        <div class="slider-controls" id="sliderDots">
+            <div class="slider-dot active" data-slide="0"></div>
+            <div class="slider-dot" data-slide="1"></div>
+            <div class="slider-dot" data-slide="2"></div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2>About A B H Motors</h2>
+                <p>Sri Lanka's premier authorized Yamaha dealer, delivering excellence in every ride since 2010.</p>
+            </div>
+            
+            <div class="about-content">
+                <div class="about-text fade-in">
+                    <h3>Authorized Yamaha Dealer in Sri Lanka</h3>
+                    <p>A B H Motors is Sri Lanka's premier authorized dealership of Yamaha Motor Company, dedicated to providing motorcycle enthusiasts with the finest selection of Yamaha bikes. Our Colombo showroom features the latest models, from sporty street bikes to powerful superbikes.</p>
+                    <p>With over 14 years of experience in the Sri Lankan motorcycle industry, we pride ourselves on our deep product knowledge, exceptional customer service, and commitment to the riding community. We offer competitive LKR pricing, flexible financing options through leading Sri Lankan banks, and island-wide delivery service.</p>
+                    
+                    <div class="lkr-badge">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Central Bank of Sri Lanka Registered</span>
+                    </div>
+                    
+                    <div class="about-features">
+                        <div class="feature-box">
+                            <i class="fas fa-certificate"></i>
+                            <h4>Authorized Dealer</h4>
+                            <p>Genuine Yamaha products with warranty</p>
+                        </div>
+                        <div class="feature-box">
+                            <i class="fas fa-headset"></i>
+                            <h4>Island-wide Support</h4>
+                            <p>Service centers across Sri Lanka</p>
+                        </div>
+                        <div class="feature-box">
+                            <i class="fas fa-wrench"></i>
+                            <h4>Service Center</h4>
+                            <p>Certified Yamaha technicians</p>
+                        </div>
+                        <div class="feature-box">
+                            <i class="fas fa-hand-holding-dollar"></i>
+                            <h4>LKR Financing</h4>
+                            <p>Leasing & hire purchase available</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="about-image fade-in">
+                    <img src="https://kimi-web-img.moonshot.cn/img/www.yamaha-motor-india.com/12212f77b702dfbb48d92edc6519ffa41c720c3a.webp" alt="Yamaha Showroom Colombo">
+                    <div class="experience-badge">
+                        <span class="years">14+</span>
+                        <span>Years of<br>Excellence<br>in Sri Lanka</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bikes Section -->
+    <section id="bikes" style="background: var(--white);">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2>Our Bike Collection</h2>
+                <p>Explore our premium range of Yamaha motorcycles. Prices shown in LKR (Sri Lankan Rupees).</p>
+            </div>
+            
+            <!-- Filter Buttons -->
+            <div class="filter-container fade-in">
+                <button class="filter-btn active" data-filter="all">All Models</button>
+                <button class="filter-btn" data-filter="price">Sort by Price (LKR)</button>
+                <button class="filter-btn" data-filter="cc">Sort by CC</button>
+            </div>
+            
+            <!-- Bikes Grid -->
+            <div class="bikes-grid" id="bikesGrid">
+                <!-- Bike 1: R15 -->
+                <div class="bike-card fade-in" data-price="1095000" data-cc="155" data-original-price="1095000">
+                    <div class="bike-image">
+                        <img src="https://kimi-web-img.moonshot.cn/img/www.webbikeworld.com/0b70748797a5e0606592a87e4a4462a49042831d.jpg" alt="Yamaha R15">
+                        <span class="bike-badge">Popular</span>
+                    </div>
+                    <div class="bike-info">
+                        <h3>Yamaha YZF-R15</h3>
+                        <div class="bike-specs">
+                            <span><i class="fas fa-engine"></i> 155 CC</span>
+                            <span><i class="fas fa-gas-pump"></i> 18.4 PS</span>
+                        </div>
+                        <div class="bike-price lkr-price" data-lkr="1095000">
+                            Rs. 1,095,000 <span>LKR</span>
+                        </div>
+                        <div class="emi-info">
+                            <i class="fas fa-calculator"></i>
+                            <span>EMI from Rs. 18,250/month*</span>
+                        </div>
+                        <button class="btn-view">View Details</button>
+                    </div>
+                </div>
+                
+                <!-- Bike 2: MT-15 -->
+                <div class="bike-card fade-in" data-price="1045000" data-cc="155" data-original-price="1045000">
+                    <div class="bike-image">
+                        <img src="https://kimi-web-img.moonshot.cn/img/www.yamaha-motor-india.com/12212f77b702dfbb48d92edc6519ffa41c720c3a.webp" alt="Yamaha MT-15">
+                    </div>
+                    <div class="bike-info">
+                        <h3>Yamaha MT-15</h3>
+                        <div class="bike-specs">
+                            <span><i class="fas fa-engine"></i> 155 CC</span>
+                            <span><i class="fas fa-gas-pump"></i> 18.4 PS</span>
+                        </div>
+                        <div class="bike-price lkr-price" data-lkr="1045000">
+                            Rs. 1,045,000 <span>LKR</span>
+                        </div>
+                        <div class="emi-info">
+                            <i class="fas fa-calculator"></i>
+                            <span>EMI from Rs. 17,417/month*</span>
+                        </div>
+                        <button class="btn-view">View Details</button>
+                    </div>
+                </div>
+                
+                <!-- Bike 3: FZ-S -->
+                <div class="bike-card fade-in" data-price="845000" data-cc="149" data-original-price="845000">
+                    <div class="bike-image">
+                        <img src="https://kimi-web-img.moonshot.cn/img/www.yamaha-motor-india.com/cd6d111479cfa4cd8c72d5c81cbc95e98c1892a7.webp" alt="Yamaha FZ-S">
+                        <span class="bike-badge">Best Seller</span>
+                    </div>
+                    <div class="bike-info">
+                        <h3>Yamaha FZ-S FI</h3>
+                        <div class="bike-specs">
+                            <span><i class="fas fa-engine"></i> 149 CC</span>
+                            <span><i class="fas fa-gas-pump"></i> 12.4 PS</span>
+                        </div>
+                        <div class="bike-price lkr-price" data-lkr="845000">
+                            Rs. 845,000 <span>LKR</span>
+                        </div>
+                        <div class="emi-info">
+                            <i class="fas fa-calculator"></i>
+                            <span>EMI from Rs. 14,083/month*</span>
+                        </div>
+                        <button class="btn-view">View Details</button>
+                    </div>
+                </div>
+                
+                <!-- Bike 4: R3 -->
+                <div class="bike-card fade-in" data-price="3035000" data-cc="321" data-original-price="3035000">
+                    <div class="bike-image">
+                        <img src="https://kimi-web-img.moonshot.cn/img/cdpcdn.dx1app.com/89b5df3ef3cb6b8f1551efa1ddc2c9027302331b.jpg" alt="Yamaha R3">
+                        <span class="bike-badge">Premium</span>
+                    </div>
+                    <div class="bike-info">
+                        <h3>Yamaha YZF-R3</h3>
+                        <div class="bike-specs">
+                            <span><i class="fas fa-engine"></i> 321 CC</span>
+                            <span><i class="fas fa-gas-pump"></i> 42 PS</span>
+                        </div>
+                        <div class="bike-price lkr-price" data-lkr="3035000">
+                            Rs. 3,035,000 <span>LKR</span>
+                        </div>
+                        <div class="emi-info">
+                            <i class="fas fa-calculator"></i>
+                            <span>EMI from Rs. 50,583/month*</span>
+                        </div>
+                        <button class="btn-view">View Details</button>
+                    </div>
+                </div>
+                
+                <!-- Bike 5: FZ-X -->
+                <div class="bike-card fade-in" data-price="890000" data-cc="149" data-original-price="890000">
+                    <div class="bike-image">
+                        <img src="https://kimi-web-img.moonshot.cn/img/www.yamaha-motor-india.com/cd6d111479cfa4cd8c72d5c81cbc95e98c1892a7.webp" alt="Yamaha FZ-X">
+                    </div>
+                    <div class="bike-info">
+                        <h3>Yamaha FZ-X</h3>
+                        <div class="bike-specs">
+                            <span><i class="fas fa-engine"></i> 149 CC</span>
+                            <span><i class="fas fa-gas-pump"></i> 12.4 PS</span>
+                        </div>
+                        <div class="bike-price lkr-price" data-lkr="890000">
+                            Rs. 890,000 <span>LKR</span>
+                        </div>
+                        <div class="emi-info">
+                            <i class="fas fa-calculator"></i>
+                            <span>EMI from Rs. 14,833/month*</span>
+                        </div>
+                        <button class="btn-view">View Details</button>
+                    </div>
+                </div>
+                
+                <!-- Bike 6: Aerox -->
+                <div class="bike-card fade-in" data-price="925000" data-cc="155" data-original-price="925000">
+                    <div class="bike-image">
+                        <img src="https://kimi-web-img.moonshot.cn/img/www.yamaha-motor-india.com/12212f77b702dfbb48d92edc6519ffa41c720c3a.webp" alt="Yamaha Aerox">
+                        <span class="bike-badge lkr">Scooter</span>
+                    </div>
+                    <div class="bike-info">
+                        <h3>Yamaha Aerox 155</h3>
+                        <div class="bike-specs">
+                            <span><i class="fas fa-engine"></i> 155 CC</span>
+                            <span><i class="fas fa-gas-pump"></i> 15 PS</span>
+                        </div>
+                        <div class="bike-price lkr-price" data-lkr="925000">
+                            Rs. 925,000 <span>LKR</span>
+                        </div>
+                        <div class="emi-info">
+                            <i class="fas fa-calculator"></i>
+                            <span>EMI from Rs. 15,417/month*</span>
+                        </div>
+                        <button class="btn-view">View Details</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 2rem; color: #666; font-size: 0.9rem;">
+                <p>* EMI calculated at 12% annual interest for 5 years. Terms & conditions apply.</p>
+                <p>Prices subject to change based on import duties and exchange rates.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2>Our Services</h2>
+                <p>Comprehensive solutions for all your motorcycle needs across Sri Lanka.</p>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-card fade-in">
+                    <div class="service-icon">
+                        <i class="fas fa-money-bill-wave"></i>
+                    </div>
+                    <h3>LKR Bike Financing</h3>
+                    <p>Flexible leasing and hire purchase options through leading Sri Lankan banks. Low interest rates starting from 12% per annum with quick approvals.</p>
+                </div>
+                
+                <div class="service-card fade-in">
+                    <div class="service-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Insurance Assistance</h3>
+                    <p>Comprehensive motor insurance solutions with Sri Lanka's top insurers. Hassle-free claims and competitive premiums in LKR.</p>
+                </div>
+                
+                <div class="service-card fade-in">
+                    <div class="service-icon">
+                        <i class="fas fa-cogs"></i>
+                    </div>
+                    <h3>Genuine Spare Parts</h3>
+                    <p>100% authentic Yamaha spare parts imported directly. Maintain your bike's performance with original components at LKR prices.</p>
+                </div>
+                
+                <div class="service-card fade-in">
+                    <div class="service-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <h3>Service & Maintenance</h3>
+                    <p>State-of-the-art service centers in Colombo and major cities. Certified Yamaha technicians and genuine parts guaranteed.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EMI Calculator Section -->
+    <section class="calculator-section" id="calculator">
+        <div class="container">
+            <div class="calculator-container fade-in">
+                <div class="calculator-title">
+                    <h3><i class="fas fa-calculator"></i> Bike Loan Calculator (LKR)</h3>
+                    <p>Calculate your monthly EMI in Sri Lankan Rupees</p>
+                </div>
+                
+                <div class="calculator-grid">
+                    <div class="calc-group">
+                        <label>Bike Price (LKR)</label>
+                        <input type="number" id="calcPrice" placeholder="e.g., 1095000" value="1095000">
+                    </div>
+                    <div class="calc-group">
+                        <label>Down Payment (LKR)</label>
+                        <input type="number" id="calcDownPayment" placeholder="e.g., 200000" value="200000">
+                    </div>
+                    <div class="calc-group">
+                        <label>Interest Rate (%)</label>
+                        <input type="number" id="calcInterest" placeholder="e.g., 12" value="12" step="0.1">
+                    </div>
+                    <div class="calc-group">
+                        <label>Loan Term (Years)</label>
+                        <select id="calcTerm">
+                            <option value="1">1 Year</option>
+                            <option value="2">2 Years</option>
+                            <option value="3">3 Years</option>
+                            <option value="4">4 Years</option>
+                            <option value="5" selected>5 Years</option>
+                            <option value="7">7 Years</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <button class="btn btn-gold" onclick="calculateEMI()" style="width: 100%; margin-top: 1rem;">
+                    <i class="fas fa-calculator"></i> Calculate EMI
+                </button>
+                
+                <div class="calc-result" id="calcResult" style="display: none;">
+                    <h4>Estimated Monthly Payment</h4>
+                    <div class="amount" id="emiAmount">Rs. 0</div>
+                    <p style="font-size: 0.9rem; margin-top: 0.5rem;">* Subject to bank approval and terms</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" style="background: var(--light-gray);">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2>Get in Touch</h2>
+                <p>Visit our Colombo showroom or contact us for inquiries, test rides, and bookings across Sri Lanka.</p>
+            </div>
+            
+            <div class="contact-wrapper">
+                <div class="contact-info fade-in">
+                    <h3>Contact Information</h3>
+                    
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <h4>Showroom Address</h4>
+                                <p>123 Galle Road, Colombo 03<br>Colombo, Sri Lanka</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <i class="fas fa-phone-alt"></i>
+                            <div>
+                                <h4>Phone Numbers</h4>
+                                <p>+94 11 2 345 678<br>+94 77 123 4567 (Hotline)</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <div>
+                                <h4>Email Address</h4>
+                                <p>info@abhmotors.lk<br>sales@abhmotors.lk</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <i class="fas fa-clock"></i>
+                            <div>
+                                <h4>Working Hours</h4>
+                                <p>Mon - Sat: 9:00 AM - 6:00 PM<br>Sunday: 10:00 AM - 4:00 PM</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <i class="fas fa-money-bill-wave"></i>
+                            <div>
+                                <h4>Business Reg No</h4>
+                                <p>PV 12345 | Central Bank Registered<br>VAT Registered: 123456789-7000</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="map-container">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3960.798467837142!2d79.8486!3d6.9271!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNsKwNTUnMzcuNiJOIDc5wrA1MCc1NS4wIkU!5e0!3m2!1sen!2slk!4v1234567890" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                </div>
+                
+                <div class="contact-form fade-in">
+                    <h3 style="margin-bottom: 1.5rem; color: var(--black);">Send us a Message</h3>
+                    
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" name="name" placeholder="Enter your full name">
+                            <i class="fas fa-user"></i>
+                            <span class="error-message">Please enter your name</span>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" name="email" placeholder="Enter your email">
+                            <i class="fas fa-envelope"></i>
+                            <span class="error-message">Please enter a valid email</span>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone">Phone Number (Sri Lanka)</label>
+                            <input type="tel" id="phone" name="phone" placeholder="+94 77 123 4567">
+                            <i class="fas fa-phone"></i>
+                            <span class="error-message">Please enter a valid Sri Lankan phone number</span>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="bike-interest">Interested Model</label>
+                            <select id="bike-interest" style="width: 100%; padding: 1rem; border: 2px solid #e0e0e0; border-radius: 10px; font-family: 'Poppins', sans-serif;">
+                                <option value="">Select a model</option>
+                                <option value="r15">Yamaha YZF-R15 - Rs. 1,095,000</option>
+                                <option value="mt15">Yamaha MT-15 - Rs. 1,045,000</option>
+                                <option value="fzs">Yamaha FZ-S FI - Rs. 845,000</option>
+                                <option value="r3">Yamaha YZF-R3 - Rs. 3,035,000</option>
+                                <option value="fzx">Yamaha FZ-X - Rs. 890,000</option>
+                                <option value="aerox">Yamaha Aerox 155 - Rs. 925,000</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" placeholder="Tell us about your inquiry..."></textarea>
+                            <span class="error-message">Please enter your message</span>
+                        </div>
+                        
+                        <button type="submit" class="btn-submit">
+                            <i class="fas fa-paper-plane" style="margin-right: 0.5rem;"></i>Send Message
+                        </button>
+                        
+                        <div class="success-message" id="successMessage">
+                            <i class="fas fa-check-circle" style="margin-right: 0.5rem;"></i>
+                            Thank you! Your message has been sent successfully. We'll contact you soon.
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>A B H Motors</h3>
+                <p>Sri Lanka's authorized Yamaha dealer committed to delivering excellence in every ride. Experience the thrill of Yamaha with us.</p>
+                <div class="lkr-notice">
+                    <i class="fas fa-check-circle"></i>
+                    <span>All prices in LKR (Sri Lankan Rupees)</span>
+                </div>
+                <div class="social-links">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#bikes">Our Bikes</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Our Services</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Bike Sales (LKR)</a></li>
+                    <li><a href="#">Leasing & HP</a></li>
+                    <li><a href="#">Insurance</
